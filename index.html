@@ -321,7 +321,7 @@ footer {
     </div>
 
     <p class="hint">
-      Optional: Add one extra hashtag, or use the required hashtag only.
+      Optional: Select as many additional hashtags as you like.
     </p>
   </div>
 
@@ -414,27 +414,7 @@ function chooseQuote() {
   return index;
 }
 
-// Allow only one optional hashtag
-document.querySelectorAll(
-  '#hashtagOptions input[type="checkbox"]'
-).forEach(checkbox => {
-
-  checkbox.addEventListener('change', () => {
-
-    if (checkbox.checked) {
-      document.querySelectorAll(
-        '#hashtagOptions input[type="checkbox"]'
-      ).forEach(other => {
-        if (other !== checkbox) {
-          other.checked = false;
-        }
-      });
-    }
-
-  });
-
-});
-
+// Multiple hashtags can be selected at the same time.
 // Generate post
 document.getElementById('generate').addEventListener('click', () => {
 
