@@ -1,1 +1,530 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>FirstKhaotung | Quick Post</title>
+
+<style>
+:root {
+  --orange: #f28c28;
+  --orange-dark: #d96b12;
+  --dark: #111111;
+  --panel: #1b1b1b;
+  --panel2: #242424;
+  --text: #f5f5f5;
+  --muted: #aaaaaa;
+  --line: #393939;
+  --soft: #202020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background: var(--dark);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.wrap {
+  width: min(600px, 100%);
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin: 8px 0 24px;
+}
+
+.cats {
+  font-size: 30px;
+}
+
+h1 {
+  margin: 8px 0 5px;
+  color: var(--orange);
+  font-size: 26px;
+  letter-spacing: .04em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 8px 24px #00000040;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label, .field-title {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.required-kw,
+.required-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 13px;
+  margin: 3px 5px 3px 0;
+  border: 1px solid #9b5a20;
+  border-radius: 6px;
+  background: #332313;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+input[type=text] {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 12px;
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid var(--orange);
+  border-color: var(--orange);
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+input[type=checkbox] {
+  accent-color: var(--orange);
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.generate {
+  width: 100%;
+  color: #111;
+  background: var(--orange);
+}
+
+.generate:hover {
+  background: var(--orange-dark);
+  color: white;
+}
+
+.output {
+  margin-top: 22px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--soft);
+}
+
+.output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.output-head strong {
+  font-size: 14px;
+  color: var(--orange);
+}
+
+#status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#postText {
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #151515;
+  color: var(--text);
+  font: 15px/1.55 Arial, sans-serif;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.copy {
+  color: #111;
+  background: var(--orange);
+}
+
+.post-x {
+  color: white;
+  background: #333333;
+}
+
+.post-x:hover {
+  background: #444444;
+}
+
+.copy:hover {
+  background: var(--orange-dark);
+  color: white;
+}
+
+footer {
+  text-align: center;
+  margin: 16px 0 0;
+  color: #888888;
+  font-size: 12px;
+}
+
+@media(max-width:480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<header>
+  <div class="cats" aria-hidden="true">🐈‍⬛🧡🐈</div>
+  <h1>FirstKhaotung Trending</h1>
+  <p class="subtitle">Quick Post Generator</p>
+</header>
+
+<section class="panel" aria-label="FirstKhaotung quick post generator">
+
+  <div class="field">
+    <span class="field-title">Required keyword + hashtag</span>
+
+    <div class="required-kw">FIRSTKHAOTUNG</div>
+    <div class="required-tag">#FirstKhaotung1</div>
+
+    <p class="hint">
+      This keyword and hashtag are automatically included in every generated post.
+    </p>
+  </div>
+
+  <div class="field">
+    <label for="extra">
+      Add your number / text / symbol (max 10 characters)
+    </label>
+
+    <input
+      id="extra"
+      type="text"
+      maxlength="10"
+      placeholder="e.g. 800K 🧡 (optional)"
+    >
+
+    <p class="hint">
+      Optional. Add a unique text, emoji or number to your post.
+    </p>
+  </div>
+
+  <div class="field">
+    <span class="field-title">Additional hashtags</span>
+
+    <div class="checks" id="hashtagOptions">
+      <label>
+        <input type="checkbox" value="#FirstKhaotung" checked>
+        #FirstKhaotung
+      </label>
+
+      <label>
+        <input type="checkbox" value="#เฟิร์สข้าวตัง">
+        #เฟิร์สข้าวตัง
+      </label>
+
+      <label>
+        <input type="checkbox" value="#FirstKanaphan">
+        #FirstKanaphan
+      </label>
+
+      <label>
+        <input type="checkbox" value="#khaotungg">
+        #khaotungg
+      </label>
+    </div>
+
+    <p class="hint">
+      Optional: Add one extra hashtag, or use the required hashtag only.
+    </p>
+  </div>
+
+  <button class="generate" id="generate" type="button">
+    Generate Post
+  </button>
+
+  <div class="output" aria-live="polite">
+
+    <div class="output-head">
+      <strong>Your post</strong>
+      <span id="status">Ready to generate</span>
+    </div>
+
+    <textarea
+      id="postText"
+      placeholder="Your randomly generated post will appear here..."
+      readonly
+    ></textarea>
+
+    <div class="actions">
+      <button class="copy" id="copy" type="button">
+        Copy Post
+      </button>
+
+      <button class="post-x" id="postX" type="button">
+        Quick Post to X
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  Fan-made support tool for FirstKhaotung 🧡
+</footer>
+
+</main>
+
+<script>
+
+let quotes = [];
+let lastQuoteIndex = -1;
+
+async function loadQuotes() {
+  const status = document.getElementById('status');
+
+  try {
+    const response = await fetch(
+      './quotes-5000.json?v=5000',
+      { cache: 'no-store' }
+    );
+
+    if (!response.ok) {
+      throw new Error('Quote file unavailable');
+    }
+
+    const data = await response.json();
+
+    quotes = Array.isArray(data)
+      ? data.filter(q => typeof q === 'string' && q.trim())
+      : [];
+
+    status.textContent =
+      quotes.length.toLocaleString() + ' quotes loaded';
+
+  } catch (error) {
+    status.textContent = 'Could not load quotes-5000.json';
+  }
+}
+
+// Prevent immediate quote repetition
+function chooseQuote() {
+  if (!quotes.length) return null;
+
+  if (quotes.length === 1) {
+    lastQuoteIndex = 0;
+    return 0;
+  }
+
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * quotes.length);
+  } while (index === lastQuoteIndex);
+
+  lastQuoteIndex = index;
+
+  return index;
+}
+
+// Allow only one optional hashtag
+document.querySelectorAll(
+  '#hashtagOptions input[type="checkbox"]'
+).forEach(checkbox => {
+
+  checkbox.addEventListener('change', () => {
+
+    if (checkbox.checked) {
+      document.querySelectorAll(
+        '#hashtagOptions input[type="checkbox"]'
+      ).forEach(other => {
+        if (other !== checkbox) {
+          other.checked = false;
+        }
+      });
+    }
+
+  });
+
+});
+
+// Generate post
+document.getElementById('generate').addEventListener('click', () => {
+
+  const index = chooseQuote();
+
+  const output = document.getElementById('postText');
+  const status = document.getElementById('status');
+
+  if (index === null) {
+    status.textContent = 'No quotes available';
+    output.value =
+      'The quote collection is not loaded yet. Add quotes to quotes-5000.json.';
+    return;
+  }
+
+  const requiredKeyword = 'FIRSTKHAOTUNG';
+  const requiredTag = '#FirstKhaotung1';
+
+  const extra = document.getElementById('extra').value.trim();
+
+  const selected = [
+    ...document.querySelectorAll(
+      '#hashtagOptions input:checked'
+    )
+  ].map(el => el.value);
+
+  const tags = [requiredTag, ...selected].filter(
+    (tag, i, all) =>
+      all.findIndex(t => t.toLowerCase() === tag.toLowerCase()) === i
+  );
+
+  output.value = [
+    quotes[index],
+    extra,
+    requiredKeyword,
+    tags.join(' ')
+  ].filter(Boolean).join('\n\n');
+
+  status.textContent =
+    'Random quote ' + (index + 1) + ' of ' + quotes.length;
+
+});
+
+// Copy post
+document.getElementById('copy').addEventListener('click', async () => {
+
+  const output = document.getElementById('postText');
+  const status = document.getElementById('status');
+
+  if (!output.value) {
+    status.textContent = 'Generate a post first';
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    status.textContent = 'Copied!';
+
+  } catch (error) {
+    output.select();
+    document.execCommand('copy');
+    status.textContent = 'Copied — if needed, copy manually';
+  }
+
+});
+
+// Quick post to X
+document.getElementById('postX').addEventListener('click', () => {
+
+  const text = document.getElementById('postText').value;
+
+  if (!text) {
+    document.getElementById('status').textContent =
+      'Generate a post first';
+    return;
+  }
+
+  window.open(
+    'https://twitter.com/intent/tweet?text=' +
+    encodeURIComponent(text),
+    '_blank',
+    'noopener,noreferrer'
+  );
+
+});
+
+// Load quote library
+loadQuotes();
+
+</script>
+
+</body>
+</html>
